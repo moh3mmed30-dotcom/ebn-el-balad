@@ -27,7 +27,7 @@ export function createPlayer(scene, shirt = 0xc9433a) {
       const dx = input.x * Math.cos(yaw) + input.y * Math.sin(yaw);
       const dz = -input.x * Math.sin(yaw) + input.y * Math.cos(yaw);
       const amount = Math.min(1, Math.hypot(dx, dz));
-      const speed = input.run ? 8 : 4;
+      const speed = input.ride ? 14 : input.tired ? 2 : input.run ? 8 : 4;
       const p = g.position;
       if (amount > 0.05) {
         const len = Math.hypot(dx, dz);
@@ -39,7 +39,7 @@ export function createPlayer(scene, shirt = 0xc9433a) {
         walk += dt * speed * 2.2;
       }
       collide(p, colliders);
-      if (input.jump && p.y === 0) vy = 7;
+      if (input.jump && !input.ride && p.y === 0) vy = 7;
       input.jump = false;
       vy -= 20 * dt;
       p.y = Math.max(0, p.y + vy * dt);

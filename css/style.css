@@ -22,3 +22,6 @@ button:disabled{opacity:.6}
 #rotate{display:none;position:fixed;inset:0;z-index:9;background:#146c70;color:#fff;place-content:center;font-size:24px}
 @media (orientation:portrait){#rotate{display:grid}}
 @media (max-height:450px){h1{font-size:64px}}
+#stats{position:fixed;top:94px;right:12px;background:#0006;color:#fff;padding:2px 12px;border-radius:8px}
+#actions{position:fixed;right:20px;bottom:170px;display:flex;gap:10px}
+#actions button{padding:8px 18px;font-size:18px}

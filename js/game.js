@@ -96,6 +96,9 @@ export function createGame(scene, player, save) {
     dot(player.mesh.position.x, player.mesh.position.z, '#e8301f', 4);
   }
   return {
+    say,
+    earn(n) { money += n; store(); },
+    pay(n) { if (money < n) return false; money -= n; store(); return true; },
     update(dt) {
       const p = player.mesh.position;
       for (const w of walkers) {
