@@ -2,9 +2,9 @@ import * as THREE from 'three';
 import { block } from './world.js';
 import { collide } from './physics.js';
 
-export function createPlayer(scene) {
+export function createPlayer(scene, shirt = 0xc9433a) {
   const g = new THREE.Group();
-  block(g, 0xc9433a, 0.7, 0.8, 0.4, 0, 1.15, 0);  // القميص
+  block(g, shirt, 0.7, 0.8, 0.4, 0, 1.15, 0);  // القميص
   block(g, 0xc68a5e, 0.5, 0.5, 0.5, 0, 1.85, 0);  // الرأس
   block(g, 0x2b1b12, 0.54, 0.18, 0.54, 0, 2.15, 0); // الشعر
   for (const x of [-0.12, 0.12]) block(g, 0x1c1410, 0.08, 0.08, 0.03, x, 1.9, 0.26);

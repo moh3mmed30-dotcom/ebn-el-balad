@@ -3,13 +3,15 @@ import { createWorld } from './world.js';
 import { createPlayer } from './player.js';
 import { createCamera } from './camera.js';
 import { createControls } from './controls.js';
+import { createGame, loadSave } from './game.js';
 
 const canvas = document.getElementById('game');
 const start = document.getElementById('start');
 const renderer = new THREE.WebGLRenderer({ canvas, powerPreference: 'low-power' });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
 const scene = new THREE.Scene();
-const colliders = createWorld(scene);
+renderer.shadowMap.enabled = true;
+const { colliders, follow } = createWorld(scene);
 const player = createPlayer(scene);
 const cam = createCamera();
 const input = createControls(canvas, cam);
@@ -22,9 +24,14 @@ function resize() {
 addEventListener('resize', resize);
 resize();
 
+const save = loadSave();
+const game = createGame(scene, player, save);
+const fresh = document.getElementById('fresh');
+fresh.hidden = !save;
+fresh.onclick = () => { try { localStorage.clear(); } catch {} location.reload(); };
 let playing = false;
 start.disabled = false;
-start.textContent = 'ابدأ اللعب';
+start.textContent = save ? 'متابعة اللعبة' : 'ابدأ اللعب';
 start.onclick = () => {
   playing = true;
   document.getElementById('menu').hidden = true;
@@ -34,7 +41,11 @@ start.onclick = () => {
 const clock = new THREE.Clock();
 renderer.setAnimationLoop(() => {
   const dt = Math.min(clock.getDelta(), 0.05);
-  if (playing) player.update(dt, input, cam.state.yaw, colliders);
+  if (playing && document.getElementById('dialog').hidden) {
+    player.update(dt, input, cam.state.yaw, colliders);
+    game.update(dt);
+  }
+  follow(player.mesh.position);
   cam.update(dt, player.mesh.position, colliders);
   renderer.render(scene, cam.camera);
 });

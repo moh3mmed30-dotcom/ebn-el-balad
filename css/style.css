@@ -12,3 +12,13 @@ button:disabled{opacity:.6}
 #buttons{position:fixed;right:calc(20px + env(safe-area-inset-right));bottom:calc(24px + env(safe-area-inset-bottom));display:flex;gap:12px;direction:ltr}
 #buttons button{width:68px;height:68px;border-radius:50%;font-size:18px}
 #buttons button.on{background:#e8553f;color:#fff}
+#map{position:fixed;top:10px;left:10px;width:110px;height:110px;border-radius:12px;border:3px solid #fff8}
+#money,#mission{position:fixed;right:12px;background:#146c70e6;color:#fff3d6;padding:4px 14px;border-radius:10px}
+#money{top:10px}
+#mission{top:52px;max-width:55vw}
+#talk{position:fixed;right:30px;bottom:110px;padding:10px 30px;font-size:20px}
+#dialog{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(560px,90vw);background:#fff3d6;color:#3a2418;border:4px solid #146c70;border-radius:16px;padding:12px 18px;z-index:2}
+#fresh{padding:6px 20px}
+#rotate{display:none;position:fixed;inset:0;z-index:9;background:#146c70;color:#fff;place-content:center;font-size:24px}
+@media (orientation:portrait){#rotate{display:grid}}
+@media (max-height:450px){h1{font-size:64px}}

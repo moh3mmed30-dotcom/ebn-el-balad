@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 
 export function createCamera() {
-  const camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 100);
+  const camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 140);
   const state = { yaw: 0, pitch: 0.4, dist: 8 };
   const look = new THREE.Vector3(), want = new THREE.Vector3();
   const clamp = THREE.MathUtils.clamp;

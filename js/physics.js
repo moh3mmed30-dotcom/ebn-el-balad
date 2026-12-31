@@ -1,5 +1,5 @@
 // يمنع اللاعب من دخول المباني أو الخروج من حدود الحارة
-export function collide(p, colliders, radius = 0.45, limit = 28) {
+export function collide(p, colliders, radius = 0.45, limit = 63) {
   for (const c of colliders) {
     const ox = c.hw + radius - Math.abs(p.x - c.x);
     const oz = c.hd + radius - Math.abs(p.z - c.z);

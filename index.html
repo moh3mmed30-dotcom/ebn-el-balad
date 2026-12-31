@@ -13,8 +13,15 @@
   <h1>ابن البلد</h1>
   <p>الشارع ده ليه حكايات!</p>
   <button id="start" disabled>بنحمّل الحارة…</button>
+  <button id="fresh" hidden>لعبة جديدة</button>
 </div>
+<div id="rotate">اقلب الموبايل بالعرض 🔄</div>
 <div id="hud" hidden>
+  <canvas id="map" width="130" height="130"></canvas>
+  <div id="money"></div>
+  <div id="mission"></div>
+  <button id="talk" hidden>كلّم</button>
+  <div id="dialog" hidden><b id="who"></b><p id="line"></p><small>اضغط للإغلاق</small></div>
   <div id="stick"><i></i></div>
   <div id="buttons">
     <button id="run">جري</button>
