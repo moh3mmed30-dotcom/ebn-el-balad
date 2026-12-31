@@ -1,0 +1,14 @@
+*{margin:0;padding:0;box-sizing:border-box;user-select:none;-webkit-user-select:none}
+html,body{height:100%;overflow:hidden;font-family:Cairo,sans-serif;background:#8fd0e8}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+[hidden]{display:none!important}
+#menu{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#146c70;color:#fff3d6}
+h1{font:400 clamp(56px,16vw,110px)/1.3 Lalezar,sans-serif;color:#ffc43d;text-shadow:4px 5px 0 #b3362c}
+button{font:inherit;border:0;border-radius:14px;background:#ffc43d;color:#3a2418;touch-action:none}
+#start{margin-top:18px;padding:12px 36px;font-size:20px}
+button:disabled{opacity:.6}
+#stick{position:fixed;left:calc(20px + env(safe-area-inset-left));bottom:calc(24px + env(safe-area-inset-bottom));width:124px;height:124px;border-radius:50%;background:#0004;border:3px solid #fff8;touch-action:none}
+#stick i{position:absolute;left:35px;top:35px;width:48px;height:48px;border-radius:50%;background:#ffc43d;pointer-events:none}
+#buttons{position:fixed;right:calc(20px + env(safe-area-inset-right));bottom:calc(24px + env(safe-area-inset-bottom));display:flex;gap:12px;direction:ltr}
+#buttons button{width:68px;height:68px;border-radius:50%;font-size:18px}
+#buttons button.on{background:#e8553f;color:#fff}

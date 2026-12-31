@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>ابن البلد</title>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Cairo:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="menu">
+  <h1>ابن البلد</h1>
+  <p>الشارع ده ليه حكايات!</p>
+  <button id="start" disabled>بنحمّل الحارة…</button>
+</div>
+<div id="hud" hidden>
+  <div id="stick"><i></i></div>
+  <div id="buttons">
+    <button id="run">جري</button>
+    <button id="jump">نط</button>
+  </div>
+</div>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
