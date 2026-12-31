@@ -24,6 +24,17 @@ export function createWorld(scene) {
     batch.get(c).push(o.matrix.clone());
   };
   const solid = (x, z, w, d) => colliders.push({ x, z, hw: w / 2, hd: d / 2 });
+  const sign = (text, x, z, side) => {
+    const c = document.createElement('canvas');
+    c.width = 256; c.height = 64;
+    const g = c.getContext('2d');
+    g.fillStyle = '#fff3d6'; g.fillRect(0, 0, 256, 64);
+    g.fillStyle = '#b3362c'; g.font = 'bold 36px sans-serif';
+    g.textAlign = 'center'; g.fillText(text, 128, 45);
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(4, 1), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c) }));
+    m.position.set(x, 3.2, z); m.rotation.y = side * Math.PI / 2;
+    scene.add(m);
+  };
   const tree = (x, z) => {
     add(0x7a4a28, 0.4, 2, 0.4, x, 1, z);
     add(0x3f8f4a, 2, 1.4, 2, x, 2.6, z);
@@ -69,6 +80,9 @@ export function createWorld(scene) {
         add(0x3b5566, 1.2, 1.1, 0.1, x + k, y, z + Math.sign(dz) * 3.55);
       }
       if (n % 3 === 0) add(0xdddddd, 1.2, 0.8, 1.2, x + 2, h + 0.7, z); // تانك مية
+      for (const k of [-3.6, 3.6]) add(0xf4ead2, 7.4, 0.6, 0.2, x, h + 0.5, z + k);
+      for (let y = 4; y < h; y += 2.2) add(0x333333, 0.08, 0.08, 5.4, x + Math.sign(dx) * 4.1, y - 0.1, z);
+      if (n % 2) sign(['بقالة البركة', 'مخبز النور', 'قهوة الحبايب', 'كشري التحرير'][n % 4], face + Math.sign(dx) * 0.55, z, Math.sign(dx));
       solid(x, z, 7, 7);
     }
     tree(cx, cz);
@@ -80,10 +94,21 @@ export function createWorld(scene) {
     for (const a of [-0.9, 0.9]) for (const b of [-1.2, 1.2]) add(0x222222, 0.3, 0.7, 0.7, x + a, 0.35, z + b);
     solid(x, z, 1.8, 3.6);
   });
+  const pc = document.createElement('canvas');
+  pc.width = pc.height = 128;
+  const pg = pc.getContext('2d');
+  pg.fillStyle = '#fff'; pg.fillRect(0, 0, 128, 128);
+  for (let i = 0; i < 900; i++) {
+    pg.fillStyle = `rgba(80,50,30,${Math.random() * 0.2})`;
+    pg.fillRect(Math.random() * 128, Math.random() * 128, 3, 2);
+  }
+  const plaster = new THREE.CanvasTexture(pc);
+  plaster.colorSpace = THREE.SRGBColorSpace;
   for (const [c, list] of batch) {
     const mesh = new THREE.InstancedMesh(box, mat(c), list.length);
     list.forEach((m, i) => mesh.setMatrixAt(i, m));
     mesh.castShadow = mesh.receiveShadow = true;
+    if (paint.includes(c)) mesh.material.map = plaster;
     scene.add(mesh);
   }
   scene.background = new THREE.Color(0x87cdee);

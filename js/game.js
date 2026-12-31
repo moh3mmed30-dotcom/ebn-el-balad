@@ -81,6 +81,7 @@ export function createGame(scene, player, save) {
     }
   };
   const map = $('map').getContext('2d');
+  map.setTransform(2, 0, 0, 2, 0, 0);
   const dot = (x, z, color, r) => {
     map.fillStyle = color; map.beginPath(); map.arc(65 + x, 65 + z, r, 0, 7); map.fill();
   };
@@ -88,10 +89,13 @@ export function createGame(scene, player, save) {
     $('money').textContent = `${money} جنيه | مستوى ${1 + Math.floor(done / 3)}`;
     const name = goal()[0];
     $('mission').textContent = !active ? `مهمة جديدة: كلّم ${name}`
-      : `روح لـ ${name}${mission()[3] ? ` (${Math.ceil(left)} ث)` : ''}`;
+      : `روح لـ ${name}`;
+    $('timer').textContent = active && mission()[3] ? `⏱ ${Math.ceil(left)}` : '';
     map.fillStyle = '#d9b77e'; map.fillRect(0, 0, 130, 130);
     map.fillStyle = '#55514f';
     for (let r = -60; r <= 60; r += 30) { map.fillRect(62 + r, 0, 6, 130); map.fillRect(0, 62 + r, 130, 6); }
+    map.fillStyle = '#b3865a';
+    for (const x of [-45, -15, 15, 45]) for (const z of [-45, -15, 15, 45]) map.fillRect(56 + x, 56 + z, 18, 18);
     dot(goal()[1], goal()[2], '#ffc43d', 5);
     dot(player.mesh.position.x, player.mesh.position.z, '#e8301f', 4);
   }

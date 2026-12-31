@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { block } from './world.js';
+import { makeTuk } from './vehicles.js';
 
 const KEY = 'ebn-life';
 const HOME = { x: 5.3, z: 24 };
@@ -13,13 +14,7 @@ export function createExtras(scene, player, game) {
   let life = { food: 100, energy: 100, time: 8 };
   try { life = { ...life, ...JSON.parse(localStorage.getItem(KEY)) }; } catch {}
 
-  const tuk = new THREE.Group();
-  block(tuk, 0x1c1c1c, 1.7, 0.9, 2.4, 0, 0.9, 0);
-  block(tuk, 0xf2c200, 1.8, 0.18, 2.2, 0, 2.5, -0.1);
-  for (const x of [-0.8, 0.8]) for (const z of [-1, 0.9]) {
-    block(tuk, 0xf2c200, 0.1, 1.2, 0.1, x, 1.85, z);
-    block(tuk, 0x333333, 0.25, 0.6, 0.6, x, 0.3, z);
-  }
+  const tuk = makeTuk();
   tuk.position.set(2.8, 0, 3);
   scene.add(tuk);
   block(scene, 0x146c70, 0.2, 3, 2, 6.45, 1.5, HOME.z); // باب بيتك
@@ -60,6 +55,7 @@ export function createExtras(scene, player, game) {
   $('ride').onclick = () => {
     riding = !riding;
     player.mesh.visible = !riding;
+    $('hud').classList.toggle('driving', riding);
     if (riding) {
       p.set(tuk.position.x, 0, tuk.position.z);
       fare = { ...nextStop(), loaded: false };
@@ -100,7 +96,7 @@ export function createExtras(scene, player, game) {
       if (riding) { tuk.position.set(p.x, 0, p.z); tuk.rotation.y = player.mesh.rotation.y; }
       if (volume) {
         volume.gain.value = riding ? 0.025 : 0;
-        engine.frequency.value = Math.hypot(input.x, input.y) > 0.1 ? 90 : 45;
+        engine.frequency.value = input.gas ? 90 : 45;
       }
       fareMark.visible = !!fare;
       if (fare) {

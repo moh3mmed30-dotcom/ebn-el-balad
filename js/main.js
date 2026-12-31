@@ -4,6 +4,7 @@ import { createPlayer } from './player.js';
 import { createCamera } from './camera.js';
 import { createControls } from './controls.js';
 import { createGame, loadSave } from './game.js';
+import { createTraffic } from './vehicles.js';
 import { createExtras } from './extras.js';
 
 const canvas = document.getElementById('game');
@@ -31,6 +32,7 @@ const fresh = document.getElementById('fresh');
 fresh.hidden = !save;
 fresh.onclick = () => { try { localStorage.clear(); } catch {} location.reload(); };
 const extras = createExtras(scene, player, game);
+const traffic = createTraffic(scene, player);
 let playing = false;
 start.disabled = false;
 start.textContent = save ? 'متابعة اللعبة' : 'ابدأ اللعب';
@@ -47,6 +49,11 @@ renderer.setAnimationLoop(() => {
     extras.update(dt, input);
     player.update(dt, input, cam.state.yaw, colliders);
     game.update(dt);
+    traffic(dt);
+    if (input.ride) {
+      const d = player.mesh.rotation.y + Math.PI - cam.state.yaw;
+      cam.state.yaw += Math.atan2(Math.sin(d), Math.cos(d)) * Math.min(1, dt * 3);
+    }
   }
   follow(player.mesh.position);
   cam.update(dt, player.mesh.position, colliders);

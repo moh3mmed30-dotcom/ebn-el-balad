@@ -25,3 +25,17 @@ button:disabled{opacity:.6}
 #stats{position:fixed;top:94px;right:12px;background:#0006;color:#fff;padding:2px 12px;border-radius:8px}
 #actions{position:fixed;right:20px;bottom:170px;display:flex;gap:10px}
 #actions button{padding:8px 18px;font-size:18px}
+#bar{position:fixed;top:0;left:0;right:0;height:44px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 14px;background:linear-gradient(#17464a,#0e3033);border-bottom:3px solid #ffc43d;color:#fff3d6;white-space:nowrap;font-size:14px}
+#money,#mission,#stats{position:static;background:none;padding:0}
+#mission{overflow:hidden;text-overflow:ellipsis}
+#money,#timer{color:#ffc43d;font-size:18px}
+#map{top:52px;width:140px;height:140px;border:3px solid #ffc43d;border-radius:50%}
+#hud button{box-shadow:0 4px 0 #8a5a10;border:2px solid #fff8}
+#hud button:active{transform:translateY(3px);box-shadow:none}
+#drive,#steer{display:none;position:fixed;bottom:20px;direction:ltr;gap:14px}
+#drive{left:24px;flex-direction:column}
+#steer{right:24px}
+#drive button,#steer button{width:80px;height:80px;border-radius:22px;font-size:30px}
+.driving #drive,.driving #steer{display:flex}
+.driving #stick,.driving #buttons{display:none}
+#actions{right:auto;left:50%;transform:translateX(-50%);bottom:16px}

@@ -1,5 +1,5 @@
 export function createControls(canvas, cam) {
-  const input = { x: 0, y: 0, run: false, jump: false };
+  const input = { x: 0, y: 0, run: false, jump: false, gas: 0, steer: 0 };
   const $ = id => document.getElementById(id);
   const stick = $('stick'), knob = stick.firstElementChild;
   let stickId = null;
@@ -51,6 +51,13 @@ export function createControls(canvas, cam) {
     input.run = !input.run; run.classList.toggle('on', input.run);
   });
   $('jump').addEventListener('pointerdown', () => { input.jump = true; });
+
+  for (const [id, key, val] of [['fwd', 'gas', 1], ['back', 'gas', -1], ['left', 'steer', -1], ['right', 'steer', 1]]) {
+    const b = $(id);
+    b.addEventListener('pointerdown', e => { b.setPointerCapture(e.pointerId); input[key] = val; });
+    for (const t of ['pointerup', 'pointercancel', 'lostpointercapture'])
+      b.addEventListener(t, () => { if (input[key] === val) input[key] = 0; });
+  }
 
   // لوحة المفاتيح للتجربة على الكمبيوتر
   const keys = new Set();
